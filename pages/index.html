@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>API Double · Curl Diff Inspector</title>
+  <link rel="stylesheet" href="../popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <span class="title">API Double</span>
+      <span class="subtitle">Curl Diff Inspector</span>
+    </div>
+    <div class="legend">
+      <span class="badge badge-same">一致</span>
+      <span class="badge badge-diff">不同</span>
+      <span class="badge badge-onlyA">仅 A</span>
+      <span class="badge badge-onlyB">仅 B</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="inputs">
+      <div class="input-card">
+        <div class="input-head">
+          <span class="tag tag-a">A</span>
+          <span class="hint">支持 -X / -H / -d / -u 等 curl 写法</span>
+          <button class="ghost" data-act="pasteA">粘贴</button>
+          <button class="ghost" data-act="clearA">清空</button>
+        </div>
+        <div class="base-url-row">
+          <span class="base-label">🌐 URL</span>
+          <input type="text" id="baseA" class="base-input" spellcheck="false" placeholder="完整 URL，如 https://api.example.com/v1/orders?trace=1" />
+          <span class="base-suffix" id="basePathA" title="当前请求方法；完整 URL 可在左侧输入框直接修改"></span>
+          <span class="base-dot" id="baseDotA" title="URL 差异状态"></span>
+        </div>
+        <textarea id="curlA" spellcheck="false" placeholder="把第一段 curl 粘贴到这里"></textarea>
+      </div>
+      <div class="input-card">
+        <div class="input-head">
+          <span class="tag tag-b">B</span>
+          <span class="hint">可直接修改完整 URL，也可粘贴第二段 curl</span>
+          <button class="ghost" data-act="pasteB">粘贴</button>
+          <button class="ghost" data-act="clearB">清空</button>
+        </div>
+        <div class="base-url-row">
+          <span class="base-label">🌐 URL</span>
+          <input type="text" id="baseB" class="base-input" spellcheck="false" placeholder="完整 URL，如 https://api.example.com/v1/orders?trace=1" />
+          <span class="base-suffix" id="basePathB" title="当前请求方法；完整 URL 可在左侧输入框直接修改"></span>
+          <span class="base-dot" id="baseDotB" title="URL 差异状态"></span>
+        </div>
+        <textarea id="curlB" spellcheck="false" placeholder="把第二段 curl 粘贴到这里"></textarea>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <button class="primary" data-act="compare">🔍 仅比对</button>
+      <button class="primary" data-act="run">🚀 比对 + 执行请求</button>
+      <button class="ghost" data-act="swap">↔ 交换 A/B</button>
+      <button class="ghost" data-act="default">📦 加载默认示例</button>
+      <button class="ghost" data-act="copyDiff">📋 复制 Diff 报告</button>
+    </section>
+
+    <section class="summary" id="summary" hidden>
+      <div class="sum-item sum-add"><b id="sumAdded">0</b><span>仅 B 有</span></div>
+      <div class="sum-item sum-rm"><b id="sumRemoved">0</b><span>仅 A 有</span></div>
+      <div class="sum-item sum-mod"><b id="sumChanged">0</b><span>值不同</span></div>
+      <div class="sum-item sum-ok"><b id="sumSame">0</b><span>完全一致</span></div>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h3 class="section-title">请求字段对比</h3>
+      <div id="diffView"></div>
+    </section>
+
+    <section class="result" id="responseSection" hidden>
+      <h3 class="section-title">响应对比 <span class="muted" id="respMeta"></span></h3>
+      <div id="respView"></div>
+    </section>
+
+    <section class="error" id="error" hidden></section>
+  </main>
+
+  <script src="../lib/curlParser.js"></script>
+  <script src="../lib/comparator.js"></script>
+  <script src="../lib/responseComparator.js"></script>
+  <script src="../popup.js"></script>
+</body>
+</html>
